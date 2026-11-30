@@ -39,6 +39,9 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
   );
   const [meal, setMeal] = useState('');
   const [dateMissing, setDateMissing] = useState(false);
+  // 필수 선택(메뉴, 식사)을 빠뜨리고 제출하면 해당 칸을 빨갛게 표시한다.
+  const [mealMissing, setMealMissing] = useState(false);
+  const [menusMissing, setMenusMissing] = useState(false);
   const reportedSuccess = useRef(false);
   const [verifyFailed, setVerifyFailed] = useState(false);
   // 보안 확인 토큰이 오기 전에 제출을 누른 경우, 토큰이 오면 자동으로 다시 제출한다.
@@ -132,6 +135,13 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
         // 브라우저 기본 검사(필수 칸 비움 등)에 걸린 경우도 기록한다. 칸 이름만 보낸다.
         const name = (event.target as HTMLInputElement).name;
         trackQuoteEvent('quote_submit_error', 'field', name || undefined);
+        if (name === 'meal' || name === 'menus') {
+          if (name === 'meal') setMealMissing(true);
+          else setMenusMissing(true);
+          (event.target as HTMLElement)
+            .closest('fieldset')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       }}
       aria-label="빠른 견적 요청"
       className="border-border flex flex-col gap-3 rounded-xl border bg-white p-5 text-neutral-900 sm:p-8"
@@ -145,7 +155,9 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
 
       <ContactAlternatives />
 
-      <fieldset className="min-w-0">
+      <fieldset
+        className={`min-w-0 rounded-lg ${menusMissing && menus.length === 0 ? '-m-2 border-2 border-red-500 bg-red-50 p-2' : ''}`}
+      >
         <legend className="mb-2 flex w-full justify-between text-sm font-bold">
           <span>어떤 바베큐를 원하시나요?</span>
           <span className="text-brand text-xs font-semibold">필수, 여러 개 선택 가능</span>
@@ -164,6 +176,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
                 required={index === 0 && menus.length === 0}
                 onChange={(event) => {
                   const checked = event.target.checked;
+                  if (checked) setMenusMissing(false);
                   setMenus((current) =>
                     QUICK_QUOTE_MENUS.filter((item) =>
                       item === menu ? checked : current.includes(item),
@@ -178,14 +191,16 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
             </label>
           ))}
         </div>
-        {state.fieldErrors?.menus && (
-          <p id="quote-menus-error" role="alert" className="mt-1 text-xs text-red-600">
-            {state.fieldErrors.menus[0]}
+        {(state.fieldErrors?.menus || (menusMissing && menus.length === 0)) && (
+          <p id="quote-menus-error" role="alert" className="mt-1 text-sm font-semibold text-red-600">
+            {state.fieldErrors?.menus?.[0] ?? '원하시는 바베큐를 하나 이상 골라 주세요.'}
           </p>
         )}
       </fieldset>
 
-      <fieldset className="mt-1 min-w-0">
+      <fieldset
+        className={`mt-1 min-w-0 rounded-lg ${mealMissing && !meal ? '-m-2 border-2 border-red-500 bg-red-50 p-2' : ''}`}
+      >
         <legend className="mb-2 flex w-full justify-between text-sm font-bold">
           <span>식사도 함께 준비해 드릴까요?</span>
           <span className="text-brand text-xs font-semibold">필수</span>
@@ -202,7 +217,10 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
                 value={option}
                 required
                 checked={meal === option}
-                onChange={() => setMeal(option)}
+                onChange={() => {
+                  setMeal(option);
+                  setMealMissing(false);
+                }}
                 className="accent-brand size-4 shrink-0"
                 aria-describedby={state.fieldErrors?.meal ? 'quote-meal-error' : undefined}
               />
@@ -210,9 +228,9 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
             </label>
           ))}
         </div>
-        {state.fieldErrors?.meal && (
-          <p id="quote-meal-error" role="alert" className="mt-1 text-xs text-red-600">
-            {state.fieldErrors.meal[0]}
+        {(state.fieldErrors?.meal || (mealMissing && !meal)) && (
+          <p id="quote-meal-error" role="alert" className="mt-1 text-sm font-semibold text-red-600">
+            {state.fieldErrors?.meal?.[0] ?? '식사 포함 여부를 골라 주세요.'}
           </p>
         )}
       </fieldset>
