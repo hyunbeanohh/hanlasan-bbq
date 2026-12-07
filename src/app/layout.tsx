@@ -29,6 +29,8 @@ export const metadata: Metadata = {
         '99227420e0502b9b895b19faa1b73abd95b32c03',
         // ohnamsoo3822 계정 소유확인 (서치어드바이저)
         'a7ad29381e7afec9e78571c846d6eda32e0eba43',
+        // 명경지수 계정 소유확인 (서치어드바이저, 2026-12-07)
+        '0703a20317d595af942b7d072fddb41f62592fbe',
         ...(process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ?? '').split(',').map((v) => v.trim()).filter(Boolean),
       ])),
     },
