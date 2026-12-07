@@ -7,7 +7,7 @@ import type { BanquetMenuItem } from '@/types';
 const withImage: BanquetMenuItem = {
   id: 'japchae',
   name: '잡채',
-  portion: '8인분 (1Kg)',
+  portion: '20~30인분',
   price: '25,000원',
   imageSrc: '/images/banquet/japchae.jpg',
 };
@@ -30,5 +30,16 @@ describe('BanquetMenuCard', () => {
     render(<BanquetMenuCard item={withoutImage} />);
     expect(screen.getByText('사진 준비중')).toBeInTheDocument();
     expect(screen.queryByAltText('김치찌개 사진')).not.toBeInTheDocument();
+  });
+
+  it('shows the price by default', () => {
+    render(<BanquetMenuCard item={withImage} />);
+    expect(screen.getByText('25,000원')).toBeInTheDocument();
+  });
+
+  it('hides the price when showPrice is false but keeps the portion', () => {
+    render(<BanquetMenuCard item={withImage} showPrice={false} />);
+    expect(screen.queryByText('25,000원')).not.toBeInTheDocument();
+    expect(screen.getByText('20~30인분')).toBeInTheDocument();
   });
 });

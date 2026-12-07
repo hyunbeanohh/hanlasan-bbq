@@ -3,9 +3,11 @@ import type { BanquetMenuItem } from '@/types';
 export default function BanquetMenuCard({
   item,
   preload = false,
+  showPrice = true,
 }: {
   item: BanquetMenuItem;
   preload?: boolean;
+  showPrice?: boolean;
 }) {
   return (
     <article>
@@ -27,7 +29,7 @@ export default function BanquetMenuCard({
         <h2 className="text-xl font-bold">{item.name}</h2>
         <div className="mt-2 flex flex-wrap justify-between gap-2">
           <p className="text-fg-muted text-sm">{item.portion}</p>
-          <p className="font-semibold">{item.price}</p>
+          {showPrice && <p className="font-semibold">{item.price}</p>}
         </div>
       </div>
     </article>
