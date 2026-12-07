@@ -42,4 +42,10 @@ describe('BanquetMenuCard', () => {
     expect(screen.queryByText('25,000원')).not.toBeInTheDocument();
     expect(screen.getByText('30인분')).toBeInTheDocument();
   });
+
+  it('renders only the name when there is no portion and the price is hidden', () => {
+    render(<BanquetMenuCard item={{ id: 'japchae', name: '잡채', price: '25,000원' }} showPrice={false} />);
+    expect(screen.getByRole('heading', { name: '잡채' })).toBeInTheDocument();
+    expect(screen.queryByText('25,000원')).not.toBeInTheDocument();
+  });
 });
