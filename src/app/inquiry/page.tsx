@@ -8,6 +8,7 @@ import { InquiryRepository } from '@/lib/inquiries/repository';
 import { getDB } from '@/lib/inquiries/cf';
 import Pagination from '@/components/inquiry/Pagination';
 import { QUICK_QUOTE_AUTHOR, QUICK_QUOTE_DISPLAY_AUTHOR } from '@/lib/quick-quote/constants';
+import { publicQuickQuoteTitle } from '@/lib/quick-quote/format';
 
 export const metadata: Metadata = pageMetadata({
   title: '예약 문의 (출장 바베큐 빠른 견적)',
@@ -102,7 +103,8 @@ export default async function InquiryListPage({
                     <span className="text-fg-muted pl-6">↳ {item.title.replace(/^(?:\s*↳\s*)+/, '')}</span>
                   ) : isQuickQuote ? (
                     <span>
-                      {item.title}
+                      {/* 공개 목록이라 손님이 적은 지역(주소)은 보여주지 않는다. */}
+                      {publicQuickQuoteTitle(item.title)}
                       {item.isSecret && (
                         <span className="ml-1" aria-label="비밀글">
                           비공개

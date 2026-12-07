@@ -100,7 +100,7 @@ pnpm dev                               # http://localhost:3000
 - 견적 폼 보안 확인: Turnstile 오류가 나면 1회 자동 재시도, 토큰 대기 30초, "확인 칸이 나타나면 눌러 주세요" 안내(PR #15).
 - 캐시 헤더: `public/_headers`에서 `/_next/static/*` 1년, `/images/*` 30일, `/favicon.ico` 7일.
 - `public/favicon.ico`: 네이버 검색 결과 사이트 아이콘. 없으면 네이버 수집에서 404로 잡힌다.
-- 검색 제외: `/inquiry/new`, `/inquiry/[id]`(비밀글 포함)는 `noindex`. `/inquiry`는 대표 주소(canonical)와 설명을 두고 사이트맵에 포함.
+- 검색 제외: `/inquiry/new`, `/inquiry/[id]`(비밀글 포함)는 `noindex`. `/inquiry`는 대표 주소(canonical)와 설명을 두고 사이트맵에 포함. 게시판 목록은 색인되므로 빠른 견적 제목은 화면에서 지역(주소)을 빼고 `[빠른 견적] 인원 · 날짜`만 보여 준다(`publicQuickQuoteTitle`, 저장된 제목은 그대로).
 - 메인 H1: "통돼지바베큐 출장 · 통삼겹살 바베큐 케이터링" (문구 "불 앞에서 준비한 맛, 행사 자리까지."는 큰 글씨 부제).
 - 측정(PageSpeed 모바일, 메인): 작업 전 성능 72, LCP 16.6초, 전송량 8.2MB, 접근성 96, 검색엔진 최적화 92 → 2026-11-17 17:30 성능 79~97(측정마다 흔들림), LCP 2.4~5.8초, 접근성 100, 검색엔진 최적화 100.
 - 사진 설명(alt): 카드 안 사진은 옆 제목과 똑같이 쓰지 않는다(예: "통돼지바베큐 출장 바베큐 사진", "OOO 현장 사진"). 블로그 썸네일은 작은 크기(type=s2)로 바꾸면 눈에 띄게 흐려서 원래 크기(s3)를 쓴다.
@@ -114,7 +114,7 @@ pnpm dev                               # http://localhost:3000
 | GA4 | 측정 ID `G-F208LM9Z8K` (속성 a412415538p559491432). 주요 이벤트: `generate_lead`(견적 접수), `phone_click`(전화 클릭). Search Console 연결됨 |
 | 네이버 전환추적 | 공통키 `s_3cd13a72248` (`src/lib/analytics/naver.ts`). 전환: `lead`(견적 접수, 게시판 등록), `custom001`(전화 클릭). 수집 서버 `wcs.naver.com`은 CSP에 허용. NHN DATA 스크립트 검수 완료(2026-11-19, 신청완료=글 등록 완료, 사용자정의001=전화 클릭 모두 정상). 광고센터 승인 후 다음 날부터 전환 데이터 확인 가능 |
 | Google Search Console | URL 프리픽스 속성 `https://xn--oi2b40g9l97kpyk0jjr0ee5l.kr/` (ohb4199@gmail.com) |
-| 네이버 서치어드바이저 | 인증 태그 2개(`layout.tsx`): 기존 계정 + ohnamsoo3822(광고 계정). 사이트맵 `/sitemap.xml` 제출됨 |
+| 네이버 서치어드바이저 | 인증 태그 3개(`layout.tsx`): 기존 계정, ohnamsoo3822(광고 계정), 명경지수 계정(2026-12-07). 사이트맵 `/sitemap.xml` 제출됨 |
 
 ### 네이버 검색광고 (계정 ohnamsoo3822, 캠페인 '한라산출장바베큐')
 

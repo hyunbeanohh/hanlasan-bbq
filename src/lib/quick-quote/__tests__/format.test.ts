@@ -1,5 +1,21 @@
 import { describe, it, expect } from 'vitest';
-import { buildQuickQuoteTitle, buildQuickQuoteContent } from '../format';
+import { buildQuickQuoteTitle, buildQuickQuoteContent, publicQuickQuoteTitle } from '../format';
+
+describe('publicQuickQuoteTitle', () => {
+  it('drops the location part', () => {
+    expect(publicQuickQuoteTitle('[빠른 견적] 41명 · 12/11 · 충남 태안군 안면읍 방죽길 118')).toBe(
+      '[빠른 견적] 41명 · 12/11',
+    );
+  });
+
+  it('also drops a location that itself contains the separator', () => {
+    expect(publicQuickQuoteTitle('[빠른 견적] 10명 · 6/1 · 애월읍 · 곽지리')).toBe('[빠른 견적] 10명 · 6/1');
+  });
+
+  it('keeps titles without a location as they are', () => {
+    expect(publicQuickQuoteTitle('[빠른 견적] 10명 · 6/1')).toBe('[빠른 견적] 10명 · 6/1');
+  });
+});
 
 describe('buildQuickQuoteTitle', () => {
   it('formats title with headcount, MM/DD, and location', () => {
