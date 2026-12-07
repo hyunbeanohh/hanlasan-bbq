@@ -85,7 +85,7 @@ pnpm dev                               # http://localhost:3000
 | `src/components/seo/LocalBusinessJsonLd.tsx` | 업체 구조화 데이터 (지도 연결: `hasMap` 구글 지도, `sameAs` 블로그, 네이버 플레이스, 카카오맵, 구글 지도) |
 | `src/data/menu-pages.ts` | 메뉴 상세 페이지 내용(검색 제목·설명, 소개, 메뉴별 FAQ). 가격은 `src/data/menu.ts`에서 가져옴. 새 상세 페이지는 여기에 추가하면 사이트맵·메뉴 카드 링크에 자동 반영 |
 | `src/data/faq.ts` | 공통 FAQ (메인, 메뉴 상세, `/catering`이 함께 사용) |
-| `src/data/banquet.ts` | 잔치 메뉴(`/banquet`) 반찬 카드. 무침, 잡채, 두부김치, 과일사라다는 20~30인분 기준. `SHOW_BANQUET_PRICES`가 `false`라 카드 가격은 임시로 숨김(가격 값을 고친 뒤 `true`로 바꾸면 다시 보임). 메뉴 사진(`public/images/banquet/*-v2.webp`, 640×480)은 기존 사진을 AI로 고화질로 다시 만든 예시 이미지라, 페이지에 "사진은 예시 이미지" 안내를 둔다(사진은 30일 캐시라 바꿀 때 파일 이름을 바꾼다). 부대 가격표는 `src/data/banquet-options.ts` |
+| `src/data/banquet.ts` | 잔치 메뉴(`/banquet`) 반찬 카드. 홍어무침(400g)을 뺀 11개는 20~30인분 기준. `SHOW_BANQUET_PRICES`가 `false`라 카드 가격은 임시로 숨김(가격 값을 고친 뒤 `true`로 바꾸면 다시 보임). 메뉴 사진(`public/images/banquet/*-v2.webp`, 640×480)은 기존 사진을 AI로 고화질로 다시 만든 예시 이미지라, 페이지에 "사진은 예시 이미지" 안내를 둔다(사진은 30일 캐시라 바꿀 때 파일 이름을 바꾼다). 부대 가격표는 `src/data/banquet-options.ts` |
 | `src/components/seo/FaqJsonLd.tsx`, `src/components/common/FaqList.tsx` | FAQ 구조화 데이터와 접이식 목록 |
 | `next.config.ts` | CSP 헤더, 리디렉션 |
 
