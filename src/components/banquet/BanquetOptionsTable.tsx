@@ -26,7 +26,7 @@ export default function BanquetOptionsTable() {
                 {option.detail ?? <span className="text-fg-muted">—</span>}
               </td>
               <td className="px-4 py-3 text-right text-fg font-semibold whitespace-nowrap">
-                {option.priceWon.toLocaleString('ko-KR')}원
+                {option.priceWon === null ? '' : `${option.priceWon.toLocaleString('ko-KR')}원`}
               </td>
             </tr>
           ))}

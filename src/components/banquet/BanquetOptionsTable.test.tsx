@@ -14,10 +14,18 @@ describe('BanquetOptionsTable', () => {
 
   it('formats prices as locale-aware Korean won', () => {
     render(<BanquetOptionsTable />);
-    expect(screen.getByText('160,000원')).toBeInTheDocument();
+    expect(screen.getByText('180,000원')).toBeInTheDocument();
     expect(screen.getByText('120,000원')).toBeInTheDocument();
     expect(screen.getByText('1,300원')).toBeInTheDocument();
-    expect(screen.getByText('13,000원')).toBeInTheDocument();
+    expect(screen.getByText('10,000원')).toBeInTheDocument();
+  });
+
+  it('leaves the price cell empty when the price is null', () => {
+    render(<BanquetOptionsTable />);
+    const row = screen.getByText('육개장 · 동태탕').closest('tr');
+    expect(row).not.toBeNull();
+    const cells = within(row as HTMLElement).getAllByRole('cell');
+    expect(cells[cells.length - 1]).toHaveTextContent(/^$/);
   });
 
   it('shows detail text for items that have a detail, and an em dash otherwise', () => {
