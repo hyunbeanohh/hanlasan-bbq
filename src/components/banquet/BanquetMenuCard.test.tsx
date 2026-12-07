@@ -7,7 +7,7 @@ import type { BanquetMenuItem } from '@/types';
 const withImage: BanquetMenuItem = {
   id: 'japchae',
   name: '잡채',
-  portion: '20~30인분',
+  portion: '30인분',
   price: '25,000원',
   imageSrc: '/images/banquet/japchae.jpg',
 };
@@ -40,6 +40,6 @@ describe('BanquetMenuCard', () => {
   it('hides the price when showPrice is false but keeps the portion', () => {
     render(<BanquetMenuCard item={withImage} showPrice={false} />);
     expect(screen.queryByText('25,000원')).not.toBeInTheDocument();
-    expect(screen.getByText('20~30인분')).toBeInTheDocument();
+    expect(screen.getByText('30인분')).toBeInTheDocument();
   });
 });
