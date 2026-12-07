@@ -58,7 +58,8 @@ export type Differentiator = {
 export type BanquetMenuItem = {
   id: string;
   name: string;
-  portion: string;
+  /** 페이지 공통 기준(30인분)과 다를 때만 적는다. 예: 홍어무침 400g */
+  portion?: string;
   price: string;
   imageSrc?: string;
 };

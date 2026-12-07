@@ -26,7 +26,7 @@ export default function BanquetPage() {
       {/* Page hero — dark, /menu와 동일 톤 */}
       <PageHeading
         title="잔치 메뉴"
-        description="바베큐와 함께 나누기 좋은 음식. 행사 인원과 취향에 맞춰 준비합니다."
+        description="메뉴는 30인분 기준입니다. 바베큐와 함께 나누기 좋은 음식, 행사 인원과 취향에 맞춰 준비합니다."
       />
 
       {/* Grid */}

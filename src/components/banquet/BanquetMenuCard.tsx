@@ -27,10 +27,12 @@ export default function BanquetMenuCard({
       </div>
       <div className="pt-4 pb-5">
         <h2 className="text-xl font-bold">{item.name}</h2>
-        <div className="mt-2 flex flex-wrap justify-between gap-2">
-          <p className="text-fg-muted text-sm">{item.portion}</p>
-          {showPrice && <p className="font-semibold">{item.price}</p>}
-        </div>
+        {(item.portion || showPrice) && (
+          <div className="mt-2 flex flex-wrap justify-between gap-2">
+            {item.portion && <p className="text-fg-muted text-sm">{item.portion}</p>}
+            {showPrice && <p className="font-semibold">{item.price}</p>}
+          </div>
+        )}
       </div>
     </article>
   );
