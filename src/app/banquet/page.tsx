@@ -46,7 +46,7 @@ export default function BanquetPage() {
             단체 옵션 · 부대 가격표
           </h2>
           <p className="text-fg-soft mb-8">
-            테이블·천막·생맥주·1Kg 단위 단체 구성 등 잔치 행사용 부대 가격입니다.
+            테이블·천막·생맥주·단체 반찬 구성 등 잔치 행사용 부대 가격입니다.
           </p>
           <BanquetOptionsTable />
           <p className="text-fg-soft mt-6 text-sm">※ 물가 변동이 있을 수 있습니다.</p>

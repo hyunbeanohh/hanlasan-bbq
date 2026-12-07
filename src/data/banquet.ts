@@ -1,12 +1,15 @@
 import type { BanquetMenuItem } from '@/types';
 
+// 잔치 메뉴 카드의 반찬 가격 표시 여부. 가격 정리 전까지 임시로 숨긴다(가격 값은 그대로 둔다).
+export const SHOW_BANQUET_PRICES = false;
+
 export const BANQUET_ITEMS: BanquetMenuItem[] = [
   { id: 'hongeo-muchim',    name: '홍어무침',          portion: '400g',        price: '20,000원', imageSrc: '/images/banquet/hongeo-muchim.webp' },
-  { id: 'ojingeo-muchim',   name: '오징어무침',        portion: '8인분 (1Kg)', price: '14,000원', imageSrc: '/images/banquet/ojingeo-muchim.webp' },
-  { id: 'golbaengi-muchim', name: '골뱅이무침',        portion: '8인분 (1Kg)', price: '19,000원', imageSrc: '/images/banquet/golbaengi-muchim.webp' },
-  { id: 'japchae',          name: '잡채',              portion: '8인분 (1Kg)', price: '25,000원', imageSrc: '/images/banquet/japchae.webp' },
-  { id: 'dubu-kimchi',      name: '두부김치',          portion: '8인분 (1Kg)', price: '15,000원', imageSrc: '/images/banquet/dubu-kimchi.webp' },
-  { id: 'gwail-salad',      name: '과일사라다',        portion: '8인분 (1Kg)', price: '25,000원', imageSrc: '/images/banquet/gwail-salad.webp' },
+  { id: 'ojingeo-muchim',   name: '오징어무침',        portion: '20~30인분',   price: '14,000원', imageSrc: '/images/banquet/ojingeo-muchim.webp' },
+  { id: 'golbaengi-muchim', name: '골뱅이무침',        portion: '20~30인분',   price: '19,000원', imageSrc: '/images/banquet/golbaengi-muchim.webp' },
+  { id: 'japchae',          name: '잡채',              portion: '20~30인분',   price: '25,000원', imageSrc: '/images/banquet/japchae.webp' },
+  { id: 'dubu-kimchi',      name: '두부김치',          portion: '20~30인분',   price: '15,000원', imageSrc: '/images/banquet/dubu-kimchi.webp' },
+  { id: 'gwail-salad',      name: '과일사라다',        portion: '20~30인분',   price: '25,000원', imageSrc: '/images/banquet/gwail-salad.webp' },
   { id: 'kimchi-jjigae',    name: '김치찌개',          portion: '1인분',       price: '5,000원',  imageSrc: '/images/banquet/kimchi-jjigae.webp' },
   { id: 'dongtae-tang',     name: '동태탕',            portion: '1인분',       price: '6,000원',  imageSrc: '/images/banquet/dongtae-tang.webp' },
   { id: 'eomuk-tang',       name: '어묵탕',            portion: '1인분',       price: '5,000원',  imageSrc: '/images/banquet/eomuk-tang.webp' },
