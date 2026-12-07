@@ -33,6 +33,9 @@ export default function BanquetPage() {
       <section className="page-content">
         <div className="site-width">
           <BanquetMenuGrid />
+          <p className="text-fg-muted mt-6 text-sm">
+            ※ 사진은 예시 이미지로, 실제 음식과 다를 수 있습니다.
+          </p>
         </div>
       </section>
 
