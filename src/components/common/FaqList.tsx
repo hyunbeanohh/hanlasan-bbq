@@ -8,7 +8,7 @@ export default function FaqList({ items }: { items: readonly FaqItem[] }) {
         <details key={q} className="border-border group border-b py-5">
           <summary className="flex cursor-pointer justify-between gap-4 font-semibold">
             {q}
-            <span aria-hidden="true" className="group-open:rotate-45">
+            <span aria-hidden="true" className="faq-icon group-open:rotate-45">
               +
             </span>
           </summary>
