@@ -208,11 +208,11 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
       <fieldset
         className={`min-w-0 ${menusMissing && menus.length === 0 ? MISSING_CLASS : ''}`}
       >
-        <legend className="mb-2.5 flex w-full items-baseline justify-between gap-2 text-base font-bold">
+        <legend className="float-left mb-2.5 flex w-full items-baseline justify-between gap-2 text-base font-bold">
           <span>어떤 바베큐를 원하시나요?</span>
           <span className="text-fg-muted text-[0.8125rem] font-medium">필수 · 여러 개 선택</span>
         </legend>
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="clear-both grid grid-cols-1 gap-2 sm:grid-cols-3">
           {QUICK_QUOTE_MENUS.map((menu, index) => (
             <label key={menu} className={CHOICE_CLASS}>
               <input
@@ -249,11 +249,11 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
       <fieldset
         className={`min-w-0 ${mealMissing && !meal ? MISSING_CLASS : ''}`}
       >
-        <legend className="mb-2.5 flex w-full items-baseline justify-between gap-2 text-base font-bold">
+        <legend className="float-left mb-2.5 flex w-full items-baseline justify-between gap-2 text-base font-bold">
           <span>식사도 함께 준비해 드릴까요?</span>
           <span className="text-fg-muted text-[0.8125rem] font-medium">필수</span>
         </legend>
-        <div className="grid grid-cols-2 gap-2">
+        <div className="clear-both grid grid-cols-2 gap-2">
           {QUICK_QUOTE_MEALS.map((option, index) => (
             <label key={option} className={`${CHOICE_CLASS} justify-center text-center`}>
               <input
@@ -405,7 +405,7 @@ function ContactAlternatives({ message }: { message?: string }) {
       <p className="text-fg mb-3 text-[0.9375rem] font-semibold">
         {message ?? '전화나 문자가 더 편하신가요? 바로 상담해 드립니다.'}
       </p>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="clear-both grid grid-cols-2 gap-2">
         <a
           href={CONTACT.phoneTel}
           className="press bg-brand flex min-h-12 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-[0.9375rem] font-bold text-white"
