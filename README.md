@@ -80,7 +80,8 @@ pnpm dev                               # http://localhost:3000
 | `src/components/home/reservation/QuickQuoteForm.tsx` | 빠른 견적 폼 (전화·문자 버튼, 보안 확인 실패 안내). 필수: 메뉴, 식사, 인원, 휴대폰 번호, 희망 날짜, 지역(시/군), 동의. 이메일만 선택. 제출 실패 시 입력값 유지. GA4 `quote_submit`, `quote_submit_error`(error_reason: field, verify, limit) 기록 |
 | `src/lib/quick-quote/schema.ts` | 견적 입력 검증. 휴대폰 번호는 하이픈 없이 입력해도 010-0000-0000으로 맞춤 |
 | `src/components/inquiry/TurnstileWidget.tsx` | Turnstile (`appearance: interaction-only`) |
-| `src/components/layout/MobileCTABar.tsx` | 모바일 하단 고정 바 (전화, 견적, 문자, 이메일) |
+| `src/components/layout/MobileCTABar.tsx` | 모바일 하단 고정 바 (전화 상담, 견적 요청하기 2버튼). 네이버 이벤트 `phone_click`, `quote_cta_click` 기록 |
+| `src/app/globals.css` | 색·글자 토큰. 강조색은 브랜드 붉은색(`brand` #c73b24) 하나, 나머지는 회색 단계. 오류는 `error`(#8f1d14) + `.field-error`(! 아이콘)로 선택 색과 구분 |
 | `src/components/analytics/*`, `src/lib/analytics/*` | GA4, 네이버 전환추적, UTM 저장 |
 | `src/components/seo/LocalBusinessJsonLd.tsx` | 업체 구조화 데이터 (지도 연결: `hasMap` 구글 지도, `sameAs` 블로그, 네이버 플레이스, 카카오맵, 구글 지도) |
 | `src/data/menu-pages.ts` | 메뉴 상세 페이지 내용(검색 제목·설명, 소개, 메뉴별 FAQ). 가격은 `src/data/menu.ts`에서 가져옴. 새 상세 페이지는 여기에 추가하면 사이트맵·메뉴 카드 링크에 자동 반영 |
