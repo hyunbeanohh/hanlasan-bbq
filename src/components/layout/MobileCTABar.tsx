@@ -17,7 +17,7 @@ export default function MobileCTABar() {
         href={CONTACT.phoneTel}
         aria-label={`전화 연결: ${CONTACT.phone}`}
         onClick={() => trackNaverEvent({ event: 'phone_click', ...getUtm() })}
-        className="flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-brand hover:bg-surface-3 transition-colors"
+        className="press flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-brand hover:bg-surface-3 transition-colors"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -43,7 +43,7 @@ export default function MobileCTABar() {
         href="/inquiry#quote"
         aria-label="견적 요청 폼으로 이동"
         onClick={() => trackNaverEvent({ event: 'quote_cta_click', ...getUtm() })}
-        className="flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-fg-soft hover:bg-surface-3 transition-colors"
+        className="press flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-fg-soft hover:bg-surface-3 transition-colors"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -73,7 +73,7 @@ export default function MobileCTABar() {
         href={CONTACT.smsHref}
         aria-label={`문자 보내기: ${CONTACT.phone}`}
         onClick={() => trackNaverEvent({ event: 'sms_click', ...getUtm() })}
-        className="flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-fg-soft hover:bg-surface-3 transition-colors"
+        className="press flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-fg-soft hover:bg-surface-3 transition-colors"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -100,7 +100,7 @@ export default function MobileCTABar() {
         href={CONTACT.mailtoHref}
         aria-label={`이메일 문의: ${CONTACT.email}`}
         onClick={() => trackNaverEvent({ event: 'email_click', ...getUtm() })}
-        className="flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-fg-soft hover:bg-surface-3 transition-colors"
+        className="press flex-1 flex flex-col items-center justify-center py-3 gap-0.5 text-fg-soft hover:bg-surface-3 transition-colors"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
