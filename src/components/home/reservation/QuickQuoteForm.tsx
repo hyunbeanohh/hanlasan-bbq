@@ -255,7 +255,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
         </legend>
         <div className="grid grid-cols-2 gap-2">
           {QUICK_QUOTE_MEALS.map((option, index) => (
-            <label key={option} className={CHOICE_CLASS}>
+            <label key={option} className={`${CHOICE_CLASS} justify-center text-center`}>
               <input
                 type="radio"
                 name="meal"
@@ -269,8 +269,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
                 className="peer sr-only"
                 aria-describedby={state.fieldErrors?.meal ? 'quote-meal-error' : undefined}
               />
-              <span className="order-first">{index === 0 ? '네, 식사 포함' : '아니요, 미포함'}</span>
-              <ChoiceMark />
+              <span>{index === 0 ? '네, 식사 포함' : '아니요, 미포함'}</span>
             </label>
           ))}
         </div>
