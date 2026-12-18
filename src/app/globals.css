@@ -1,23 +1,28 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Surfaces */
+  /* Surfaces (TDS grey 50~300) */
   --color-bg: #ffffff;
-  --color-surface: #fafafa;
-  --color-surface-2: #f5f6f7;
-  --color-surface-3: #eeeeef;
-  --color-border: #e4e4e7;
-  --color-border-strong: #bfc0c4;
+  --color-surface: #f9fafb;
+  --color-surface-2: #f2f4f6;
+  --color-surface-3: #e5e8eb;
+  --color-border: #e5e8eb;
+  --color-border-strong: #d1d6db;
 
-  /* Text */
-  --color-fg: #202124;
-  --color-fg-soft: #505359;
-  --color-fg-muted: #696d73;
+  /* Text (TDS grey 900 / 700 / 600) */
+  --color-fg: #191f28;
+  --color-fg-soft: #4e5968;
+  --color-fg-muted: #6b7684;
 
-  /* Brand (orange flame) */
+  /* Brand: 강조색은 브랜드 붉은색 하나만 쓴다 */
   --color-brand: #c73b24;
-  --color-brand-hover: #a82e1b;
-  --color-brand-soft: rgba(234, 88, 12, 0.12);
+  --color-brand-hover: #b0331e;
+  --color-brand-soft: #fff0eb;
+  --color-brand-line: #d8492f;
+  --color-focus: #f5ad9c;
+  /* 오류는 브랜드색과 구분되는 진한 적갈색 + ! 아이콘 */
+  --color-error: #8f1d14;
+  --color-error-soft: #fff4f2;
 
   /* Type */
   --font-display: 'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif;
@@ -140,6 +145,28 @@
 }
 .choice-option:has(input:checked) {
   animation: choice-pop 260ms ease-out;
+}
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+.field-error::before {
+  content: '!';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: var(--color-error);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
 }
 .quote-spinner {
   width: 18px;
