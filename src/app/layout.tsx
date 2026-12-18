@@ -48,7 +48,7 @@ export default function RootLayout({
         {/* Pretendard 글꼴(jsDelivr)은 페이지 로드 뒤 FontLoader가 불러온다. 연결만 미리 열어 둔다. */}
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-full flex flex-col antialiased pb-[60px] md:pb-0">
+      <body className="min-h-full flex flex-col antialiased pb-[calc(74px+env(safe-area-inset-bottom))] md:pb-0">
         <LocalBusinessJsonLd />
         <Header />
         <main className="flex-1">{children}</main>
