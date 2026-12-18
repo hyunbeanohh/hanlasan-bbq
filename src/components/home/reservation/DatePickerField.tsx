@@ -63,7 +63,7 @@ export default function DatePickerField({
   return (
     <div ref={ref} className="relative">
       {label && (
-        <label htmlFor={name} className="block text-[11px] font-bold text-neutral-500 mb-1">
+        <label htmlFor={name} className="text-fg-muted mb-1 block text-[11px] font-bold">
           {label}
         </label>
       )}
@@ -74,9 +74,10 @@ export default function DatePickerField({
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="w-full bg-neutral-50 border border-neutral-200 rounded-md h-10 px-3 text-sm text-left focus:outline-none focus:border-brand flex items-center justify-between gap-2 disabled:opacity-50"
+        aria-invalid={!!error}
+        className="bg-surface-2 focus-visible:ring-brand-line aria-invalid:ring-error flex h-12 w-full items-center justify-between gap-2 rounded-xl px-4 text-left text-base transition-colors outline-none focus-visible:bg-white focus-visible:ring-2 disabled:opacity-50 aria-invalid:ring-[1.5px]"
       >
-        <span className={date && !disabled ? 'text-neutral-900' : 'text-neutral-500'}>
+        <span className={date && !disabled ? 'text-fg' : 'text-fg-muted'}>
           {disabled ? '날짜 미정' : date ? formatYMD(date) : '날짜 고르기'}
         </span>
         <svg
@@ -87,7 +88,7 @@ export default function DatePickerField({
           stroke="currentColor"
           strokeWidth="2"
           aria-hidden="true"
-          className="text-neutral-500"
+          className="text-fg-muted"
         >
           <rect x="3" y="4" width="18" height="18" rx="2" />
           <line x1="16" y1="2" x2="16" y2="6" />
@@ -105,7 +106,7 @@ export default function DatePickerField({
         <div
           role="dialog"
           aria-label="날짜 선택"
-          className="absolute z-50 mt-1 bg-white border border-neutral-200 rounded-lg shadow-xl p-2 left-0"
+          className="border-border absolute left-0 z-50 mt-2 rounded-2xl border bg-white p-2 shadow-xl"
         >
           <DayPicker
             mode="single"
@@ -124,7 +125,7 @@ export default function DatePickerField({
           />
         </div>
       )}
-      {error && <p className="text-red-600 text-[11px] mt-1">{error[0]}</p>}
+      {error && <p className="field-error">{error[0]}</p>}
     </div>
   );
 }

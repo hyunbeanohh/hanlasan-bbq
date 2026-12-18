@@ -1,23 +1,28 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Surfaces */
+  /* Surfaces (TDS grey 50~300) */
   --color-bg: #ffffff;
-  --color-surface: #fafafa;
-  --color-surface-2: #f5f6f7;
-  --color-surface-3: #eeeeef;
-  --color-border: #e4e4e7;
-  --color-border-strong: #bfc0c4;
+  --color-surface: #f9fafb;
+  --color-surface-2: #f2f4f6;
+  --color-surface-3: #e5e8eb;
+  --color-border: #e5e8eb;
+  --color-border-strong: #d1d6db;
 
-  /* Text */
-  --color-fg: #202124;
-  --color-fg-soft: #505359;
-  --color-fg-muted: #696d73;
+  /* Text (TDS grey 900 / 700 / 600) */
+  --color-fg: #191f28;
+  --color-fg-soft: #4e5968;
+  --color-fg-muted: #6b7684;
 
-  /* Brand (orange flame) */
+  /* Brand: 강조색은 브랜드 붉은색 하나만 쓴다 */
   --color-brand: #c73b24;
-  --color-brand-hover: #a82e1b;
-  --color-brand-soft: rgba(234, 88, 12, 0.12);
+  --color-brand-hover: #b0331e;
+  --color-brand-soft: #fff0eb;
+  --color-brand-line: #d8492f;
+  --color-focus: #f5ad9c;
+  /* 오류는 브랜드색과 구분되는 진한 적갈색 + ! 아이콘 */
+  --color-error: #8f1d14;
+  --color-error-soft: #fff4f2;
 
   /* Type */
   --font-display: 'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif;
@@ -131,7 +136,102 @@
     width: 90px;
   }
 }
+/* 버튼·선택·접수 완료 인터랙션 */
+.press {
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+.press:active {
+  transform: scale(0.97);
+}
+.choice-option:has(input:checked) {
+  animation: choice-pop 260ms ease-out;
+}
+.field-error {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-error);
+}
+.field-error::before {
+  content: '!';
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  border-radius: 9999px;
+  background: var(--color-error);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.quote-spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2.5px solid rgb(255 255 255 / 0.4);
+  border-top-color: #fff;
+  animation: quote-spin 700ms linear infinite;
+}
+.quote-success-mark .disc {
+  transform-origin: 32px 32px;
+  animation: success-disc 520ms cubic-bezier(0.22, 0.8, 0.25, 1) both;
+}
+.quote-success-mark .halo {
+  transform-origin: 32px 32px;
+  animation: success-halo 700ms 160ms ease-out both;
+}
+.quote-success-mark path {
+  stroke-dasharray: 1;
+  animation: check-draw 340ms 240ms cubic-bezier(0.65, 0, 0.2, 1) both;
+}
+.fade-up {
+  animation: fade-up 360ms 420ms ease-out both;
+}
+.fade-in {
+  animation: fade-up 240ms ease-out both;
+}
+.faq-icon {
+  transition: transform 200ms ease;
+}
+@keyframes choice-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.97); }
+  75% { transform: scale(1.015); }
+  100% { transform: scale(1); }
+}
+@keyframes quote-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes success-disc {
+  0% { transform: scale(0.2); opacity: 0.2; }
+  55% { transform: scale(1.08); opacity: 1; }
+  80% { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+@keyframes success-halo {
+  from { transform: scale(0.7); opacity: 0.5; }
+  to { transform: scale(1.35); opacity: 0; }
+}
+@keyframes check-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .quote-success-mark .halo {
+    display: none;
+  }
+  .quote-spinner {
+    animation: none;
+  }
   html {
     scroll-behavior: auto !important;
   }
