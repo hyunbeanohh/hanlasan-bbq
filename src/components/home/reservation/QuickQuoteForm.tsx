@@ -19,9 +19,11 @@ function SubmitButton() {
     <button
       type="submit"
       disabled={pending}
-      className="bg-brand mt-1 h-12 rounded-lg text-[0.98rem] font-bold text-white disabled:opacity-50"
+      aria-busy={pending}
+      className="press bg-brand mt-1 flex h-12 items-center justify-center gap-2 rounded-lg text-[0.98rem] font-bold text-white disabled:opacity-80"
     >
-      {pending ? '전송 중…' : '견적 요청하기'}
+      {pending && <span className="quote-spinner" aria-hidden="true" />}
+      {pending ? '요청 중' : '견적 요청하기'}
     </button>
   );
 }
@@ -47,7 +49,13 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
   // 보안 확인 토큰이 오기 전에 제출을 누른 경우, 토큰이 오면 자동으로 다시 제출한다.
   const [waitingToken, setWaitingToken] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLParagraphElement>(null);
   const v = state.values ?? {};
+
+  // 서버가 접수를 확인한 뒤에만 완료 화면이 나온다. 화면 읽기 프로그램이 바로 읽도록 제목에 초점을 옮긴다.
+  useEffect(() => {
+    if (state.ok) successRef.current?.focus({ preventScroll: true });
+  }, [state.ok]);
 
   useEffect(() => {
     if (!waitingToken) return;
@@ -92,16 +100,32 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
         role="status"
         aria-live="polite"
       >
-        <div className="flex items-start gap-3">
-          <span className="text-2xl leading-none text-emerald-600" aria-hidden="true">
-            ✓
-          </span>
-          <div>
-            <p className="mb-1 font-bold text-emerald-900">견적 요청 접수 완료</p>
-            <p className="text-sm leading-relaxed text-neutral-600">
-              행사 정보를 확인한 후 010-7332-4199에서 연락드리겠습니다.
-            </p>
-          </div>
+        <svg
+          className="quote-success-mark"
+          width="64"
+          height="64"
+          viewBox="0 0 64 64"
+          aria-hidden="true"
+        >
+          <circle className="halo" cx="32" cy="32" r="26" fill="#f4a38f" />
+          <circle className="disc" cx="32" cy="32" r="24" fill="var(--color-brand)" />
+          <path
+            d="M21 32.5 28.5 40 43.5 25"
+            pathLength={1}
+            fill="none"
+            stroke="#fff"
+            strokeWidth={5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        <div className="fade-up mt-3">
+          <p ref={successRef} tabIndex={-1} className="mb-1 text-lg font-bold outline-none">
+            견적 요청을 접수했어요
+          </p>
+          <p className="text-sm leading-relaxed text-neutral-600">
+            행사 정보를 확인한 후 010-7332-4199에서 연락드리겠습니다.
+          </p>
         </div>
       </div>
     );
@@ -166,7 +190,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
           {QUICK_QUOTE_MENUS.map((menu, index) => (
             <label
               key={menu}
-              className="has-checked:border-brand has-focus-visible:ring-brand flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-semibold has-checked:bg-orange-50 has-focus-visible:ring-2"
+              className="choice-option transition-colors has-checked:border-brand has-focus-visible:ring-brand flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-semibold has-checked:bg-orange-50 has-focus-visible:ring-2"
             >
               <input
                 type="checkbox"
@@ -209,7 +233,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
           {QUICK_QUOTE_MEALS.map((option, index) => (
             <label
               key={option}
-              className="has-checked:border-brand has-focus-visible:ring-brand flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-semibold has-checked:bg-orange-50 has-focus-visible:ring-2"
+              className="choice-option transition-colors has-checked:border-brand has-focus-visible:ring-brand flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-semibold has-checked:bg-orange-50 has-focus-visible:ring-2"
             >
               <input
                 type="radio"
@@ -332,7 +356,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
       )}
 
       {state.message && !state.ok && (
-        <p className="text-sm text-red-600" aria-live="polite">
+        <p className="fade-in text-sm text-red-600" aria-live="polite">
           {state.message}
         </p>
       )}
@@ -357,7 +381,7 @@ function ContactAlternatives({ message }: { message?: string }) {
       <div className="grid grid-cols-2 gap-2">
         <a
           href={CONTACT.phoneTel}
-          className="bg-brand flex min-h-11 flex-col items-center justify-center rounded-lg px-3 py-1.5 text-sm font-bold text-white"
+          className="press bg-brand flex min-h-11 flex-col items-center justify-center rounded-lg px-3 py-1.5 text-sm font-bold text-white"
         >
           <span>전화 상담</span>
           <span className="text-xs font-semibold whitespace-nowrap">
@@ -366,7 +390,7 @@ function ContactAlternatives({ message }: { message?: string }) {
         </a>
         <a
           href={CONTACT.smsHref}
-          className="border-brand text-brand flex min-h-11 items-center justify-center rounded-lg border bg-white px-3 text-sm font-bold"
+          className="press border-brand text-brand flex min-h-11 items-center justify-center rounded-lg border bg-white px-3 text-sm font-bold"
         >
           문자로 문의하기
         </a>
