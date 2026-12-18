@@ -13,6 +13,30 @@ import { createQuickQuoteAction, type QuickQuoteFormState } from './quick-quote-
 
 const INITIAL: QuickQuoteFormState = { ok: false };
 
+// TDS 선택 카드: 회색 배경, 고르면 연한 브랜드 배경과 테두리, 오른쪽 체크.
+const CHOICE_CLASS =
+  'choice-option flex min-h-14 cursor-pointer items-center gap-3 rounded-2xl bg-surface-2 px-4 py-3 text-base font-semibold text-fg transition-colors has-checked:bg-brand-soft has-checked:text-brand-hover has-checked:ring-[1.5px] has-checked:ring-brand-line has-focus-visible:ring-2 has-focus-visible:ring-focus';
+const MISSING_CLASS = '-m-2 rounded-2xl bg-error-soft p-2 ring-[1.5px] ring-error';
+
+function ChoiceMark() {
+  return (
+    <span
+      aria-hidden="true"
+      className="border-border-strong peer-checked:bg-brand ml-auto grid size-6 shrink-0 place-items-center rounded-full border bg-white text-transparent transition-colors peer-checked:border-transparent peer-checked:text-white"
+    >
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path
+          d="M5 12.5 10 17.5 19 7.5"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
@@ -20,7 +44,7 @@ function SubmitButton() {
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="press bg-brand mt-1 flex h-12 items-center justify-center gap-2 rounded-lg text-[0.98rem] font-bold text-white disabled:opacity-80"
+      className="press bg-brand active:bg-brand-hover mt-1 flex h-14 items-center justify-center gap-2 rounded-2xl text-[1.0625rem] font-bold text-white disabled:opacity-80"
     >
       {pending && <span className="quote-spinner" aria-hidden="true" />}
       {pending ? '요청 중' : '견적 요청하기'}
@@ -96,7 +120,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
   if (state.ok) {
     return (
       <div
-        className="rounded-xl bg-white p-5 text-neutral-900 shadow-md"
+        className="border-border text-fg rounded-3xl border bg-white p-6"
         role="status"
         aria-live="polite"
       >
@@ -107,7 +131,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
           viewBox="0 0 64 64"
           aria-hidden="true"
         >
-          <circle className="halo" cx="32" cy="32" r="26" fill="#f4a38f" />
+          <circle className="halo" cx="32" cy="32" r="26" fill="#f5ad9c" />
           <circle className="disc" cx="32" cy="32" r="24" fill="var(--color-brand)" />
           <path
             d="M21 32.5 28.5 40 43.5 25"
@@ -123,7 +147,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
           <p ref={successRef} tabIndex={-1} className="mb-1 text-lg font-bold outline-none">
             견적 요청을 접수했어요
           </p>
-          <p className="text-sm leading-relaxed text-neutral-600">
+          <p className="text-fg-soft text-[0.9375rem] leading-relaxed">
             행사 정보를 확인한 후 010-7332-4199에서 연락드리겠습니다.
           </p>
         </div>
@@ -168,11 +192,13 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
         }
       }}
       aria-label="빠른 견적 요청"
-      className="border-border flex flex-col gap-3 rounded-xl border bg-white p-5 text-neutral-900 sm:p-8"
+      className="border-border text-fg flex flex-col gap-5 rounded-3xl border bg-white p-5 sm:p-8"
     >
-      <div className="mb-1">
-        <p className="mb-1 text-xl font-bold tracking-tight">우리 행사에 맞는 견적 받기</p>
-        <p className="text-xs text-neutral-500">
+      <div>
+        <p className="mb-1 text-[1.375rem] leading-snug font-bold tracking-[-0.03em]">
+          우리 행사에 맞는 견적 받기
+        </p>
+        <p className="text-fg-muted text-[0.9375rem]">
           메뉴, 인원, 날짜, 지역을 알려주시면 확인 후 연락드립니다.
         </p>
       </div>
@@ -180,18 +206,15 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
       <ContactAlternatives />
 
       <fieldset
-        className={`min-w-0 rounded-lg ${menusMissing && menus.length === 0 ? '-m-2 border-2 border-red-500 bg-red-50 p-2' : ''}`}
+        className={`min-w-0 ${menusMissing && menus.length === 0 ? MISSING_CLASS : ''}`}
       >
-        <legend className="mb-2 flex w-full justify-between text-sm font-bold">
+        <legend className="mb-2.5 flex w-full items-baseline justify-between gap-2 text-base font-bold">
           <span>어떤 바베큐를 원하시나요?</span>
-          <span className="text-brand text-xs font-semibold">필수, 여러 개 선택 가능</span>
+          <span className="text-fg-muted text-[0.8125rem] font-medium">필수 · 여러 개 선택</span>
         </legend>
-        <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-3">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
           {QUICK_QUOTE_MENUS.map((menu, index) => (
-            <label
-              key={menu}
-              className="choice-option transition-colors has-checked:border-brand has-focus-visible:ring-brand flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-semibold has-checked:bg-orange-50 has-focus-visible:ring-2"
-            >
+            <label key={menu} className={CHOICE_CLASS}>
               <input
                 type="checkbox"
                 name="menus"
@@ -209,32 +232,30 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
                 }}
                 aria-invalid={!!state.fieldErrors?.menus}
                 aria-describedby={state.fieldErrors?.menus ? 'quote-menus-error' : undefined}
-                className="accent-brand size-4 shrink-0"
+                className="peer sr-only"
               />
-              <span>{menu}</span>
+              <span className="order-first">{menu}</span>
+              <ChoiceMark />
             </label>
           ))}
         </div>
         {(state.fieldErrors?.menus || (menusMissing && menus.length === 0)) && (
-          <p id="quote-menus-error" role="alert" className="mt-1 text-sm font-semibold text-red-600">
+          <p id="quote-menus-error" role="alert" className="field-error">
             {state.fieldErrors?.menus?.[0] ?? '원하시는 바베큐를 하나 이상 골라 주세요.'}
           </p>
         )}
       </fieldset>
 
       <fieldset
-        className={`mt-1 min-w-0 rounded-lg ${mealMissing && !meal ? '-m-2 border-2 border-red-500 bg-red-50 p-2' : ''}`}
+        className={`min-w-0 ${mealMissing && !meal ? MISSING_CLASS : ''}`}
       >
-        <legend className="mb-2 flex w-full justify-between text-sm font-bold">
+        <legend className="mb-2.5 flex w-full items-baseline justify-between gap-2 text-base font-bold">
           <span>식사도 함께 준비해 드릴까요?</span>
-          <span className="text-brand text-xs font-semibold">필수</span>
+          <span className="text-fg-muted text-[0.8125rem] font-medium">필수</span>
         </legend>
         <div className="grid grid-cols-2 gap-2">
           {QUICK_QUOTE_MEALS.map((option, index) => (
-            <label
-              key={option}
-              className="choice-option transition-colors has-checked:border-brand has-focus-visible:ring-brand flex min-h-12 cursor-pointer items-center gap-2 rounded-lg border border-neutral-200 px-3 py-3 text-sm font-semibold has-checked:bg-orange-50 has-focus-visible:ring-2"
-            >
+            <label key={option} className={CHOICE_CLASS}>
               <input
                 type="radio"
                 name="meal"
@@ -245,21 +266,22 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
                   setMeal(option);
                   setMealMissing(false);
                 }}
-                className="accent-brand size-4 shrink-0"
+                className="peer sr-only"
                 aria-describedby={state.fieldErrors?.meal ? 'quote-meal-error' : undefined}
               />
-              {index === 0 ? '네, 식사 포함' : '아니요, 미포함'}
+              <span className="order-first">{index === 0 ? '네, 식사 포함' : '아니요, 미포함'}</span>
+              <ChoiceMark />
             </label>
           ))}
         </div>
         {(state.fieldErrors?.meal || (mealMissing && !meal)) && (
-          <p id="quote-meal-error" role="alert" className="mt-1 text-sm font-semibold text-red-600">
+          <p id="quote-meal-error" role="alert" className="field-error">
             {state.fieldErrors?.meal?.[0] ?? '식사 포함 여부를 골라 주세요.'}
           </p>
         )}
       </fieldset>
 
-      <div className="mt-1 grid grid-cols-2 gap-2.5 border-t border-neutral-200 pt-4">
+      <div className="border-border grid grid-cols-2 gap-3 border-t pt-5">
         <Field
           label="인원"
           name="headcount"
@@ -286,9 +308,9 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
       </div>
 
       <div>
-        <div className="mb-1 flex justify-between text-sm font-semibold text-neutral-600">
+        <div className="text-fg-soft mb-1.5 flex justify-between text-[0.9375rem] font-semibold">
           <span>희망 날짜</span>
-          <span className="text-brand text-xs">필수</span>
+          <span className="text-fg-muted text-[0.8125rem] font-medium">필수</span>
         </div>
         <DatePickerField
           label=""
@@ -319,17 +341,23 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
         error={state.fieldErrors?.email}
       />
 
-      <label className="mt-1 flex items-start gap-2 text-xs text-neutral-600">
-        <input type="checkbox" name="privacyConsent" value="on" required className="mt-0.5" />
+      <label className="text-fg-soft flex items-start gap-2.5 text-sm">
+        <input
+          type="checkbox"
+          name="privacyConsent"
+          value="on"
+          required
+          className="accent-brand mt-0.5 size-5 shrink-0"
+        />
         <span>
           개인정보 수집·이용 동의 (필수){' '}
-          <a href="/privacy" target="_blank" className="text-brand underline">
+          <a href="/privacy" target="_blank" className="text-brand underline underline-offset-2">
             개인정보처리방침 보기
           </a>
         </span>
       </label>
       {state.fieldErrors?.privacyConsent && (
-        <p className="text-xs text-red-600">{state.fieldErrors.privacyConsent[0]}</p>
+        <p className="field-error">{state.fieldErrors.privacyConsent[0]}</p>
       )}
 
       <input type="hidden" name="turnstileToken" value={token} />
@@ -347,7 +375,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
         }}
       />
       {waitingToken && !verifyFailed && (
-        <p className="text-sm text-neutral-600" aria-live="polite">
+        <p className="text-fg-soft text-sm" aria-live="polite">
           보안 확인 중입니다. 확인 칸이 나타나면 눌러 주세요. 끝나면 자동으로 접수됩니다.
         </p>
       )}
@@ -356,7 +384,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
       )}
 
       {state.message && !state.ok && (
-        <p className="fade-in text-sm text-red-600" aria-live="polite">
+        <p className="fade-in field-error" aria-live="polite">
           {state.message}
         </p>
       )}
@@ -365,7 +393,7 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
       )}
 
       <SubmitButton />
-      <p className="text-center text-xs text-neutral-500">
+      <p className="text-fg-muted -mt-2 text-center text-sm">
         메뉴와 인원을 확인한 후 견적을 안내해 드립니다.
       </p>
     </form>
@@ -374,14 +402,14 @@ export default function QuickQuoteForm({ siteKey, initialMenu }: Props) {
 
 function ContactAlternatives({ message }: { message?: string }) {
   return (
-    <div className="rounded-lg border border-orange-200 bg-orange-50 px-3 py-3">
-      <p className="mb-2 text-sm font-semibold text-neutral-800">
+    <div className="bg-surface-2 rounded-2xl p-4">
+      <p className="text-fg mb-3 text-[0.9375rem] font-semibold">
         {message ?? '전화나 문자가 더 편하신가요? 바로 상담해 드립니다.'}
       </p>
       <div className="grid grid-cols-2 gap-2">
         <a
           href={CONTACT.phoneTel}
-          className="press bg-brand flex min-h-11 flex-col items-center justify-center rounded-lg px-3 py-1.5 text-sm font-bold text-white"
+          className="press bg-brand flex min-h-12 flex-col items-center justify-center rounded-xl px-3 py-1.5 text-[0.9375rem] font-bold text-white"
         >
           <span>전화 상담</span>
           <span className="text-xs font-semibold whitespace-nowrap">
@@ -390,7 +418,7 @@ function ContactAlternatives({ message }: { message?: string }) {
         </a>
         <a
           href={CONTACT.smsHref}
-          className="press border-brand text-brand flex min-h-11 items-center justify-center rounded-lg border bg-white px-3 text-sm font-bold"
+          className="press text-fg-soft ring-border flex min-h-12 items-center justify-center rounded-xl bg-white px-3 text-[0.9375rem] font-bold ring-1"
         >
           문자로 문의하기
         </a>
@@ -428,10 +456,10 @@ function Field({
     <div>
       <label
         htmlFor={name}
-        className="mb-1 flex justify-between text-sm font-semibold text-neutral-600"
+        className="text-fg-soft mb-1.5 flex justify-between text-[0.9375rem] font-semibold"
       >
         <span>{label}</span>
-        <span className={required ? 'text-brand text-xs' : 'text-xs font-normal text-neutral-500'}>
+        <span className="text-fg-muted text-[0.8125rem] font-medium">
           {required ? '필수' : '선택'}
         </span>
       </label>
@@ -447,9 +475,9 @@ function Field({
         defaultValue={defaultValue}
         autoComplete={autoComplete}
         aria-invalid={!!error}
-        className="focus:border-brand h-10 w-full [appearance:textfield] rounded-md border border-neutral-200 bg-neutral-50 px-3 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
+        className="bg-surface-2 text-fg placeholder:text-fg-muted focus:ring-brand-line aria-invalid:ring-error h-12 w-full [appearance:textfield] rounded-xl px-4 text-base transition-colors outline-none focus:bg-white focus:ring-2 aria-invalid:ring-[1.5px] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
       />
-      {error && <p className="mt-1 text-[11px] text-red-600">{error[0]}</p>}
+      {error && <p className="field-error">{error[0]}</p>}
     </div>
   );
 }
